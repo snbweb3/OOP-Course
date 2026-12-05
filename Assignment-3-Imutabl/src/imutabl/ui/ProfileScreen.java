@@ -158,6 +158,13 @@ public class ProfileScreen extends Screen implements ActionListener {
             empty.add(Theme.label("No posts yet", Font.PLAIN, 14, Theme.MUTED), BorderLayout.CENTER);
             addMain(empty, 12);
         }
+        Post[] collected = system.getCollectedBy(user);
+        if (collected.length > 0) {
+            addMain(section("COLLECTED  (" + collected.length + ")"), 8);
+            for (int i = 0; i < collected.length; i++) {
+                addMain(new PostCard(collected[i], system, frame), 12);
+            }
+        }
         done();
     }
 

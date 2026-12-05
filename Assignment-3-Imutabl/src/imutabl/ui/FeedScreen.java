@@ -14,6 +14,7 @@ import imutabl.model.Payable;
 import imutabl.model.Post;
 import imutabl.model.Postable;
 import imutabl.model.Reportable;
+import imutabl.model.Tradable;
 import imutabl.model.User;
 import imutabl.model.Wallet;
 
@@ -96,6 +97,8 @@ public class FeedScreen extends Screen implements ActionListener {
         rules.add(Theme.label("Reports before review: " + Reportable.MAX_REPORTS, Font.PLAIN, 13, Theme.SECONDARY));
         rules.add(Box.createRigidArea(new Dimension(0, 6)));
         rules.add(Theme.label("Minimum tip: " + Payable.MIN_AMOUNT + " ETH on " + Payable.NETWORK, Font.PLAIN, 13, Theme.SECONDARY));
+        rules.add(Box.createRigidArea(new Dimension(0, 6)));
+        rules.add(Theme.label("Minimum sale price: " + Tradable.MIN_PRICE + " ETH", Font.PLAIN, 13, Theme.SECONDARY));
         rulesCard.add(rules, BorderLayout.CENTER);
         addSide(rulesCard, 16);
         done();

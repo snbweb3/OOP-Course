@@ -19,8 +19,8 @@ import imutabl.model.User;
 public class Sidebar extends JPanel implements ActionListener {
     private ImutablSystem system;
     private MainFrame frame;
-    private String[] names = {"Home", "Explore", "Notifications", "Wallet", "Profile"};
-    private NavButton[] buttons = new NavButton[5];
+    private String[] names = {"Home", "Explore", "Notifications", "Offers", "Wallet", "Profile"};
+    private NavButton[] buttons = new NavButton[6];
     private RoundButton composeButton;
     private RoundButton signOutButton;
     private JPanel userPanel;
@@ -107,12 +107,16 @@ public class Sidebar extends JPanel implements ActionListener {
         buttons[2].setBadge(count);
     }
 
+    public void setOffersBadge(int count) {
+        buttons[3].setBadge(count);
+    }
+
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == composeButton) {
             frame.showScreen("Compose");
         } else if (e.getSource() == signOutButton) {
             frame.logout();
-        } else if (e.getSource() == buttons[4]) {
+        } else if (e.getSource() == buttons[5]) {
             frame.showProfile(system.getCurrentUser());
         } else {
             for (int i = 0; i < buttons.length; i++) {

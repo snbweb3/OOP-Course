@@ -37,6 +37,16 @@ public class NotificationsScreen extends Screen implements ActionListener {
             return Theme.BLUE;
         } else if (type.equalsIgnoreCase("tip")) {
             return Theme.ORANGE;
+        } else if (type.equalsIgnoreCase("reply")) {
+            return Theme.CYAN;
+        } else if (type.equalsIgnoreCase("offer")) {
+            return new Color(139, 92, 246);
+        } else if (type.equalsIgnoreCase("accepted")) {
+            return Theme.SUCCESS;
+        } else if (type.equalsIgnoreCase("collect")) {
+            return Theme.ORANGE;
+        } else if (type.equalsIgnoreCase("sale")) {
+            return Theme.BLUE;
         } else if (type.equalsIgnoreCase("report")) {
             return Theme.ERROR;
         } else {
@@ -51,6 +61,16 @@ public class NotificationsScreen extends Screen implements ActionListener {
             return "Follow";
         } else if (type.equalsIgnoreCase("tip")) {
             return "Tip";
+        } else if (type.equalsIgnoreCase("reply")) {
+            return "Reply";
+        } else if (type.equalsIgnoreCase("offer")) {
+            return "Offer";
+        } else if (type.equalsIgnoreCase("accepted")) {
+            return "Offer accepted";
+        } else if (type.equalsIgnoreCase("collect")) {
+            return "Collected";
+        } else if (type.equalsIgnoreCase("sale")) {
+            return "For sale";
         } else if (type.equalsIgnoreCase("report")) {
             return "Report";
         } else {

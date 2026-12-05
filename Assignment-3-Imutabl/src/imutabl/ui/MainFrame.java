@@ -19,7 +19,8 @@ public class MainFrame extends JFrame {
     private Sidebar sidebar;
     private CardLayout contentLayout;
     private JPanel content;
-    private Screen[] screens = new Screen[6];
+    private Screen[] screens = new Screen[7];
+    private String currentName = "Home";
     private ProfileScreen profileScreen;
     private WalletScreen walletScreen;
 
@@ -58,6 +59,7 @@ public class MainFrame extends JFrame {
         screens[3] = walletScreen;
         screens[4] = profileScreen;
         screens[5] = new ComposeScreen(system, this);
+        screens[6] = new OffersScreen(system, this);
         for (int i = 0; i < screens.length; i++) {
             content.add(screens[i], screens[i].getTitle());
         }
@@ -91,7 +93,17 @@ public class MainFrame extends JFrame {
                 contentLayout.show(content, screens[i].getTitle());
             }
         }
+        currentName = name;
         sidebar.setActive(name);
+        updateBadge();
+    }
+
+    public void refreshScreen() {
+        for (int i = 0; i < screens.length; i++) {
+            if (screens[i].getTitle().equalsIgnoreCase(currentName)) {
+                screens[i].refresh();
+            }
+        }
         updateBadge();
     }
 
@@ -110,5 +122,6 @@ public class MainFrame extends JFrame {
 
     public void updateBadge() {
         sidebar.setBadge(system.getUnreadCount());
+        sidebar.setOffersBadge(system.getPendingOfferCount());
     }
 }
